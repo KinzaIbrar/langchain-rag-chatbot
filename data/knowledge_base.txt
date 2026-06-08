@@ -1,0 +1,16 @@
+=== UNDERSTANDING RETRIEVAL-AUGMENTED GENERATION (RAG) ===
+Retrieval-Augmented Generation (RAG) is an AI framework that improves Large Language Model (LLM) responses by fetching facts from an external knowledge base before generating an answer. It bridges the gap between static LLM training data and up-to-date, proprietary information.
+
+The standard RAG workflow consists of three primary stages:
+1. Ingestion: Documents are loaded, broken down into manageable textual chunks, converted into numeric vector representations via an embedding model, and saved into a dedicated Vector Database.
+2. Retrieval: When a user submits a query, the system converts that query into a vector and searches the Vector Database for chunks with the highest mathematical similarity.
+3. Generation: The system feeds the retrieved textual chunks alongside the user's original query into the LLM as explicit context, forcing the model to write an accurate, grounded response.
+
+=== BENEFITS OF USING LOCAL CHATBOTS ===
+Running language models locally via frameworks like Ollama provides three massive advantages:
+1. absolute Privacy: Data never leaves your physical machine, making it completely safe for sensitive personal or corporate data processing.
+2. Zero Operating Cost: Local inference is free, meaning you face zero subscription costs or per-token usage fees.
+3. Offline Autonomy: The system operates entirely without an active internet connection once modules are downloaded.
+
+=== CHATBOT MEMORY AND CONTEXT MANAGEMENT ===
+A standard RAG pipeline evaluates each prompt in isolation, which breaks down conversational continuity. To prevent this, developers implement history-aware retrieval mechanisms. This sub-system intercepts incoming follow-ups, analyzes recent conversational histories, and reformulates conversational questions (like "How does it work?") into clean standalone queries before checking the vector index.
